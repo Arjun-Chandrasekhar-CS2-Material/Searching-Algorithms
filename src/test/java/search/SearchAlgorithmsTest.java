@@ -81,6 +81,13 @@ public class SearchAlgorithmsTest {
         assertEquals(-1, SearchAlgorithms.binarySearch(array, target), "Empty array should always return -1");
     }
 
+    @Test
+    public void testBinarySearchInt_unsortedArray() {
+        int[] array = {50, 10, 20, 30, 40};
+        int target = 30;
+        assertThrows(ArrayNotSortedException.class, () -> SearchAlgorithms.binarySearch(array, target), "Unsorted array should throw ArrayNotSortedException");
+    }
+
     /**
      * Tests for the binarySearch method (String array).
      */
@@ -103,5 +110,12 @@ public class SearchAlgorithmsTest {
         String[] array = {};
         String target = "apple";
         assertEquals(-1, SearchAlgorithms.binarySearch(array, target), "Empty array should always return -1");
+    }
+
+    @Test
+    public void testBinarySearchString_unsortedArray() {
+        String[] array = {"date", "banana", "cherry", "apple", "elderberry"};
+        String target = "cherry";
+        assertThrows(ArrayNotSortedException.class, () -> SearchAlgorithms.binarySearch(array, target), "Unsorted array should throw ArrayNotSortedException");
     }
 }
