@@ -1,4 +1,4 @@
-package searching;
+package search;
 /*
  * Exception that will be used in our implementation of String objects
  * @author Arjun Chandrasekhar
