@@ -1,54 +1,107 @@
 package search;
 
+import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.jupiter.api.Test;
+
 /**
- * Starter code for implementing linear and binary search algorithms.
- *
- * Students need to implement the following methods:
- * 1. linearSearch(int[] arr, int target)
- * 2. binarySearch(String[] arr, String target)
- *
- * The main method includes examples of how to test your implementations.
+ * Unit test suite for the SearchAlgorithms class.
  */
-public class SearchAlgorithms {
+public class SearchAlgorithmsTest {
 
     /**
-     * Performs a linear search on an integer array to find a target value.
-     *
-     * @param arr    the array of integers to search through
-     * @param target the value to search for
-     * @return the index of the target value if found, or -1 if not found
+     * Tests for the linearSearch method (int array).
      */
-    public static int linearSearch(int[] arr, int target) {
-        // TODO: Implement the linear search algorithm
-        return -1; // Placeholder return statement
+    @Test
+    public void testLinearSearchInt_found() {
+        int[] array = {10, 20, 30, 40, 50};
+        int target = 30;
+        assertEquals(2, SearchAlgorithms.linearSearch(array, target), "Target should be found at index 2");
+    }
+
+    @Test
+    public void testLinearSearchInt_notFound() {
+        int[] array = {10, 20, 30, 40, 50};
+        int target = 60;
+        assertEquals(-1, SearchAlgorithms.linearSearch(array, target), "Target should not be found");
+    }
+
+    @Test
+    public void testLinearSearchInt_emptyArray() {
+        int[] array = {};
+        int target = 10;
+        assertEquals(-1, SearchAlgorithms.linearSearch(array, target), "Empty array should always return -1");
     }
 
     /**
-     * Performs a binary search on a sorted array of Strings to find a target value.
-     *
-     * @param arr    the sorted array of Strings to search through
-     * @param target the String value to search for
-     * @return the index of the target value if found, or -1 if not found
+     * Tests for the linearSearch method (String array).
      */
-    public static int binarySearch(String[] arr, String target) {
-        // TODO: Implement the binary search algorithm
-        return -1; // Placeholder return statement
+    @Test
+    public void testLinearSearchString_found() {
+        String[] array = {"apple", "banana", "cherry", "date", "elderberry"};
+        String target = "cherry";
+        assertEquals(2, SearchAlgorithms.linearSearch(array, target), "Target should be found at index 2");
+    }
+
+    @Test
+    public void testLinearSearchString_notFound() {
+        String[] array = {"apple", "banana", "cherry", "date", "elderberry"};
+        String target = "fig";
+        assertEquals(-1, SearchAlgorithms.linearSearch(array, target), "Target should not be found");
+    }
+
+    @Test
+    public void testLinearSearchString_emptyArray() {
+        String[] array = {};
+        String target = "apple";
+        assertEquals(-1, SearchAlgorithms.linearSearch(array, target), "Empty array should always return -1");
     }
 
     /**
-     * Main method to test the search algorithms.
-     *
-     * @param args command-line arguments (not used)
+     * Tests for the binarySearch method (int array).
      */
-    public static void main(String[] args) {
-        // Example test for linear search
-        int[] intArray = {1, 2, 3, 4, 5};
-        int targetInt = 3;
-        System.out.println("Linear Search: Target found at index " + linearSearch(intArray, targetInt));
+    @Test
+    public void testBinarySearchInt_found() {
+        int[] array = {10, 20, 30, 40, 50};
+        int target = 40;
+        assertEquals(3, SearchAlgorithms.binarySearch(array, target), "Target should be found at index 3");
+    }
 
-        // Example test for binary search
-        String[] stringArray = {"apple", "banana", "cherry", "date", "elderberry"};
-        String targetString = "cherry";
-        System.out.println("Binary Search: Target found at index " + binarySearch(stringArray, targetString));
+    @Test
+    public void testBinarySearchInt_notFound() {
+        int[] array = {10, 20, 30, 40, 50};
+        int target = 25;
+        assertEquals(-1, SearchAlgorithms.binarySearch(array, target), "Target should not be found");
+    }
+
+    @Test
+    public void testBinarySearchInt_emptyArray() {
+        int[] array = {};
+        int target = 10;
+        assertEquals(-1, SearchAlgorithms.binarySearch(array, target), "Empty array should always return -1");
+    }
+
+    /**
+     * Tests for the binarySearch method (String array).
+     */
+    @Test
+    public void testBinarySearchString_found() {
+        String[] array = {"apple", "banana", "cherry", "date", "elderberry"};
+        String target = "banana";
+        assertEquals(1, SearchAlgorithms.binarySearch(array, target), "Target should be found at index 1");
+    }
+
+    @Test
+    public void testBinarySearchString_notFound() {
+        String[] array = {"apple", "banana", "cherry", "date", "elderberry"};
+        String target = "fig";
+        assertEquals(-1, SearchAlgorithms.binarySearch(array, target), "Target should not be found");
+    }
+
+    @Test
+    public void testBinarySearchString_emptyArray() {
+        String[] array = {};
+        String target = "apple";
+        assertEquals(-1, SearchAlgorithms.binarySearch(array, target), "Empty array should always return -1");
     }
 }
