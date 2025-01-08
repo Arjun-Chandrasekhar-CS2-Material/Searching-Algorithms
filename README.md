@@ -1,13 +1,10 @@
 # Template repository
 
-This is a template from which to create new CS2 assignment repositories. When you create one follow the following checklist:
-
-- [ ] Update the jar attribute in `build.gradle` to use the correct main file, and rename the jar output
-- [ ] Insert the correct jar file name in `run.bash`
+Implement and test the two classic searching algorithms. That's it.
 
 ## Code to Write
 
-Fill this in
+Fill in all of the methods in `SearchAlgorithms.java` and add more tests to `SearchAlgorithmsTest.java`. 
 
 ## Unit Testing
 
