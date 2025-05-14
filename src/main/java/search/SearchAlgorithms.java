@@ -35,8 +35,8 @@ public class SearchAlgorithms {
     /**
      * Performs a binary search on a sorted array of ints to find a target value.
      *
-     * @param arr    the sorted array of Strings to search through
-     * @param target the String value to search for
+     * @param arr    the sorted array of ints to search through
+     * @param target the int value to search for
      * @return the index of the target value if found, or -1 if not found
      * @throws ArrayNotSortedException if the array is not pre-sorted
      */
