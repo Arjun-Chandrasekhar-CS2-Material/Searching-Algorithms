@@ -1,6 +1,15 @@
-# Template repository
+# Searching and sorting algorithms
 
-Implement and test the two classic searching algorithms. That's it.
+Implement and test the two classic searching algorithms - linear search and binary search. That's it.
+
+You will implement two separate versions of each searching algorithm - one that searches an `int[]` for a target and one that searches a `String[]`.
+
+In this lab you will also practice using custom exceptions. Binary search requires the input array to be pre-sorted. Your binary search methods must check that the input array is pre-sorted before proceeding with the actual binary search. To facilitate this, the starter code includes a custom class called `ArrayNotSortedException.java`. This defines a custom exception that we can throw; if the code crashes with this particular exception, then we know exactly why the code crashed. If the input array is not sorted your method should throw an exception as follows:
+
+```
+throw new ArrayNotSortedException("Error: input array not sorted.");
+```
+Note that the error message inside the quotes can be anything you like; what matters is that the exception gets thrown if the method is given an unsorted array as input.
 
 ## Code to Write
 
